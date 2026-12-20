@@ -23,7 +23,8 @@ async function routeRequest(req, res) {
   }
 
   const parts = pathName.split("/").filter(Boolean);
-  // Ожидаем путь вида ["api", "expenses", "<id>"]
+  
+  
   if (parts.length === 3 && parts[0] === "api" && parts[1] === "expenses") {
     const id = decodeURIComponent(parts[2]);
     if (method === "GET") return handlers.getExpenseById(req, res, id);
