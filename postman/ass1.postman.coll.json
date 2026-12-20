@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Assignment 1 - Expenses API (Variant 9)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "sampleId",
+      "value": "22222222-2222-4222-8222-222222222201"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET API Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "2. GET All Expenses (with optional filter)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses?category=food",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses"],
+          "query": [
+            {
+              "key": "category",
+              "value": "food"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. GET Expense by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/expenses/{{sampleId}}"
+      }
+    },
+    {
+      "name": "4. POST Create Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Dinner with friends\",\n  \"amount\": 4500,\n  \"category\": \"food\",\n  \"date\": \"2026-12-16\"\n}"
+        },
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    },
+    {
+      "name": "5. PUT Replace Expense",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Morning coffee and croissant\",\n  \"amount\": 2200,\n  \"category\": \"food\",\n  \"date\": \"2026-12-10\"\n}"
+        },
+        "url": "{{baseUrl}}/api/expenses/{{sampleId}}"
+      }
+    },
+    {
+      "name": "6. PATCH Update Expense",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 2500\n}"
+        },
+        "url": "{{baseUrl}}/api/expenses/{{sampleId}}"
+      }
+    },
+    {
+      "name": "7. DELETE Expense",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/expenses/22222222-2222-4222-8222-222222222205"
+      }
+    },
+    {
+      "name": "Error 1 - Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"description\": \"Broken JSON\", "
+        },
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    },
+    {
+      "name": "Error 2 - Validation Failed (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"\",\n  \"amount\": -50,\n  \"date\": \"16-12-2026\"\n}"
+        },
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    },
+    {
+      "name": "Error 3 - Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/expenses/non-existent-id-999"
+      }
+    },
+    {
+      "name": "Error 4 - Method Not Allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    }
+  ]
+}
